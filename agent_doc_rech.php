@@ -1,0 +1,343 @@
+<?php
+	// Initialiser la session
+	session_start();
+	// Vérifiez si l'utilisateur est connecté, sinon redirigez-le vers la page de connexion
+	if(!isset($_SESSION["username"])){
+		header("Location: index.php");
+		exit(); 
+	}
+	?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<title>SYGIE</title>
+	<meta content='width=device-width, initial-scale=1.0, shrink-to-fit=no' name='viewport' />
+	<link rel="icon" href="assets/img/grise.jpg"/>
+
+	<!-- Fonts and icons -->
+	<script src="assets/js/plugin/webfont/webfont.min.js"></script>
+	
+<?php 
+require("base.php");
+require("variable.php");
+require("variable_agent.php");
+$id=!empty($_GET['id']) ? trim($_GET['id']) : '';
+?>
+	<!-- CSS Files -->
+	<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+	<link rel="stylesheet" href="assets/css/atlantis.min.css">
+
+	<!-- CSS Just for demo purpose, don't include it in your project -->
+	<link rel="stylesheet" href="assets/css/demo.css">
+	<!--   Core JS Files   -->
+	<script src="assets/js/core/jquery.3.2.1.min.js"></script>
+	<script src="assets/js/core/popper.min.js"></script>
+	<script src="assets/js/core/bootstrap.min.js"></script>
+
+	<!-- jQuery UI -->
+	<script src="assets/js/plugin/jquery-ui-1.12.1.custom/jquery-ui.min.js"></script>
+	<script src="assets/js/plugin/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js"></script>
+
+	<!-- jQuery Scrollbar -->
+	<script src="assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+
+
+	<!-- Chart JS -->
+	<script src="assets/js/plugin/chart.js/chart.min.js"></script>
+
+	<!-- jQuery Sparkline -->
+	<script src="assets/js/plugin/jquery.sparkline/jquery.sparkline.min.js"></script>
+
+	<!-- Chart Circle -->
+	<script src="assets/js/plugin/chart-circle/circles.min.js"></script>
+
+	<!-- Datatables -->
+	<script src="assets/js/plugin/datatables/datatables.min.js"></script>
+
+	<!-- Bootstrap Notify -->
+	<script src="assets/js/plugin/bootstrap-notify/bootstrap-notify.min.js"></script>
+
+	<!-- jQuery Vector Maps -->
+	<script src="assets/js/plugin/jqvmap/jquery.vmap.min.js"></script>
+	<script src="assets/js/plugin/jqvmap/maps/jquery.vmap.world.js"></script>
+
+	<!-- Sweet Alert -->
+	<script src="assets/js/plugin/sweetalert/sweetalert.min.js"></script>
+
+	<!-- Atlantis JS -->
+	<script src="assets/js/atlantis.min.js"></script>
+
+	<!-- Atlantis DEMO methods, don't include it in your project! 
+	<script src="assets/js/setting-demo.js"></script>
+	<script src="assets/js/demo.js"></script>
+	-->
+
+</head>
+<body>
+<meta name="google-site-verification" content="61Y_HfR106npyJidVrc1etwPrytg8YwAkCb-Y34GL_M" />
+
+	<?php
+		/*$req_tr=$con->query("SELECT * info_agent WHERE id='$id_agent'");
+							$data_sel=$req_tr->fetch_assoc();
+							$pere=$data_sel['nom_pere']??"";
+							$mere=$data_sel['nom_mere']??"";
+							$prov=$data_sel['prov_origine']??"";
+							$territoire=$data_sel	*/
+
+if (isset($_POST['btn_famille'])) {
+	
+	$id=addslashes($_POST["id"]);
+	$conjoint=addslashes($_POST["conjoint"]);
+		
+		$ets=addslashes($_POST["type_ets"]);
+
+		$id_ets=addslashes($_POST["id_sd"]);
+
+        $photo=$_FILES['photo'];
+        $nomOrigine=$_FILES['photo']['name'];
+        $nomDestination=date("Ydmhs").$nomOrigine;
+        $repertoireDestination=dirname(__FILE__)."/photo_conjoint/";
+        $result=move_uploaded_file($_FILES["photo"]["tmp_name"],$repertoireDestination.$nomDestination);
+
+        $acte=$_FILES['acte'];
+        $nomOrigineacte=$_FILES['acte']['name'];
+        $nomDestinationacte=date("Ydmhs").$nomOrigineacte;
+        $repertoireDestinationacte=dirname(__FILE__)."/acte_conjoint/";
+        $resultacte=move_uploaded_file($_FILES["acte"]["tmp_name"],$repertoireDestinationacte.$nomDestinationacte);
+
+
+		$reqtr=$con->query("TRUNCATE TABLE agent_conjoint WHERE id='$id'");
+		//$delete=$con->query("DELETE FROM info_agent WHERE id='$id_agent'");
+		$req_insert=$con->query("INSERT INTO agent_conjoint  VALUES ('$id', '$conjoint','$nomDestination','$nomDestinationacte', '$ets', '$id_ets')");
+    
+	//$req_insert=$con->query("INSERT INTO info_agent (nom_pere, nom_mere, prov_origine, territoire_origine, secteur, adresse, tel, mail, situation_paie, ets, id_ets)  VALUES ('$id_agent', '$pere','$mere','$prov', '$territoire', '$secteur', '$adresse', '$tel', '$mail', '$paie', '$ets', '$id_ets')");
+      
+      //$req_insert=$con->query("UPDATE info_agent  SET nom_pere='$pere', nom_mere='$mere', prov_origine='$prov', territoire_origine='$territoire', secteur='$secteur', adresse='$adresse', tel='$tel', mail='$mail', situation_paie='$paie', ets='$ets', id_ets='$id_ets' WHERE id='$id_agent'");
+      //header("location: sd_agent_info.php");
+   
+echo "<script type='text/javascript'>
+	swal(' conjoint modifié !', {
+						icon : 'success',
+						buttons: {        			
+							confirm: {
+								className : 'btn btn-success'
+							}
+						},
+					});
+
+</script>";
+       
+
+    
+}
+
+
+?>	
+	<div class="loader-bg">
+      <div class="loader-bar">
+      </div>
+   </div>
+	<div class="wrapper">
+		<div class="main-header">
+			<!-- Logo Header -->
+			<div class="logo-header" data-background-color="blue">
+				
+				<a href="" class="logo">
+					<img src="assets/img/logo.png" style="height: 50px; border-radius: 12px;" alt="navbar brand" class="navbar-brand">
+
+				</a>
+				<button class="navbar-toggler sidenav-toggler ml-auto" type="button" data-toggle="collapse" data-target="collapse" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon">
+						<i class="icon-menu"></i>
+					</span>
+				</button>
+				<button class="topbar-toggler more"><i class="icon-options-vertical"></i></button>
+				<div class="nav-toggle">
+					<button class="btn btn-toggle toggle-sidebar">
+						<i class="icon-menu"></i>
+					</button>
+				</div>
+			</div>
+			<!-- End Logo Header -->
+
+			<!-- Navbar Header -->
+			<nav class="navbar navbar-header navbar-expand-lg" data-background-color="blue2">
+				
+				<div class="container-fluid">
+					<div class="collapse" id="search-nav">
+						<form class="navbar-left navbar-form nav-search mr-md-3">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<button type="submit" class="btn btn-search pr-1">
+										<i class="fa fa-search search-icon"></i>
+									</button>
+								</div>
+								<input type="text" placeholder="Search ..." class="form-control">
+							</div>
+						</form>
+					</div>
+					<ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
+						<li class="nav-item toggle-nav-search hidden-caret">
+							<a class="nav-link" data-toggle="collapse" href="#search-nav" role="button" aria-expanded="false" aria-controls="search-nav">
+								<i class="fa fa-search"></i>
+							</a>
+						</li>
+
+
+						
+
+<?php require("sd_raccourci_agent.php"); ?>
+					
+					
+
+
+
+						
+
+					</ul>
+				</div>
+			</nav>
+			<!-- End Navbar -->
+		</div>
+
+		<!-- Sidebar -->
+		<div class="sidebar sidebar-style-2">			
+			<div class="sidebar-wrapper scrollbar scrollbar-inner">
+				<div class="sidebar-content">
+					
+<!-- require menu -->
+
+<?php require("menu_agent_sd.php"); ?>
+
+<!-- require menu -->					
+
+
+				</div>
+			</div>
+		</div>
+		<!-- End Sidebar -->
+
+		<div class="main-panel">
+			<div class="content">
+				
+				<div class="page-inner mt--5">
+					<br><br>
+
+<div class="page-header">
+						<h4 class="page-title">Agent</h4>
+						<ul class="breadcrumbs">
+							<li class="nav-home">
+								<a href="agent.php">
+									<i class="flaticon-home"></i>
+								</a>
+							</li>
+							<li class="separator">
+								<i class="flaticon-right-arrow"></i>
+							</li>
+							<li class="nav-item">
+								<a href="agent_archivage_document.php">Archivage</a>
+							</li>
+							<li class="separator">
+								<i class="flaticon-right-arrow"></i>
+							</li>
+							</li>
+							<?php $req=$con->query("SELECT * FROM agent WHERE id='$id_agent'");
+                            $req_agent=$req->fetch_assoc();
+                            ?>
+							<li class="nav-item">
+								<a href="">Archivage en ligne:  <?php echo $req_agent['nom'];?></a>
+							</li>
+							
+							<li class="separator">
+								<i class="flaticon-right-arrow"></i>
+							</li>
+						</ul>
+					</div>
+                    <br><br>
+<div class="col-12 col-md-8">
+<h4 class="page-title">Document trouvé </h4>
+<table class="table table-head-bg-primary mt-4">
+										<thead>
+											<tr>
+												<th scope="col">#</th>
+												<th scope="col">Titre </th>
+												<th scope="col">Documents </th>
+												<th scope="col" >Action</th>
+											</tr>
+										</thead>
+										<tbody>
+											<?php  
+											$req_all_admin=$con->query("SELECT * FROM archivage_document WHERE  id='$id' ");
+											$num=1;
+											while ($data_all_admin=$req_all_admin->fetch_assoc()) {
+                                                $req_rol=$data_all_admin['id_agent'];
+												// code...
+											?>
+											<tr>
+												<td><?php echo $num;?></td>
+                                               
+												<td><?php echo $data_all_admin['titre'];?> </td>
+							
+												 
+                                                 <td><a href="archivage_doc/<?php echo $data_all_admin['doc'];?>">Voir le fichier</a>  </td>
+							
+												 </td>
+											
+												<td>
+													
+														<a href="admin_delete.php?id=<?php echo $data_all_admin['id'];?>&table=archivage_document&return=agent_doc_rech"><i class="fas fa-trash"></i></a>
+
+														
+													
+												 </td>
+												<!-- <td>
+													
+														<a href=""><i class="fas fa-edit"></i></a>
+
+														
+													
+												 </td>-->
+											</tr>
+											<?php $num++; }  ?>
+										</tbody>
+									</table>  
+</div>
+					
+					
+					
+				</div>
+			</div>
+
+			<?php require("footer.php"); ?>
+
+
+		</div>
+		
+	
+	</div>
+	
+	<script type="text/javascript">
+		
+
+		function partager() {
+		// body...
+	window.navigator.share({
+  title: document.title,
+  text: "Hello World",
+  url: "https://developer.mozilla.org",
+}); 
+	}
+	WebFont.load({
+			google: {"families":["Lato:300,400,700,900"]},
+			custom: {"families":["Flaticon", "Font Awesome 5 Solid", "Font Awesome 5 Regular", "Font Awesome 5 Brands", "simple-line-icons"], urls: ['assets/css/fonts.min.css']},
+			active: function() {
+				sessionStorage.fonts = true;
+			}
+		});
+
+	
+
+	</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<?php
+require 'base.php';
+require 'fonction.php';
+$section=$_GET['section'];
+//$lib=getLib($section,"section");
+$ecole=$_GET['ecole'];
+$req=$con->query("SELECT * FROM options WHERE section='$section' AND ecole='$ecole'");
+while ($data=$req->fetch_assoc()) {
+	// code...
+
+	echo '<option value="'.$data['lib'].'">'.$data['lib'].'</option>';
+}
+
+ ?>

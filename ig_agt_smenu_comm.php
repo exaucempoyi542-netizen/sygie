@@ -1,0 +1,401 @@
+<?php 
+
+require("header_agent_ig.php");
+?>
+<body>
+
+<?php 
+require("ig_agt_logo.php");
+
+require("raccourci_agent_ig.php"); ?>
+										
+					
+					
+
+
+
+						
+
+					</ul>
+				</div>
+			</nav>
+			<!-- End Navbar -->
+		</div>
+
+		<!-- Sidebar -->
+		<div class="sidebar sidebar-style-2">			
+			<div class="sidebar-wrapper scrollbar scrollbar-inner">
+				<div class="sidebar-content">
+					
+<!-- require menu -->
+
+<?php require("menu_agent_ig.php"); ?>
+
+<!-- require menu -->					
+
+
+				</div>
+			</div>
+		</div>
+		<!-- End Sidebar -->
+
+		<div class="main-panel">
+			<div class="content">
+				
+				<div class="page-inner mt--5">
+					<br><br>
+
+<div class="page-header">
+						<h4 class="page-title">Message & communication</h4>
+						<ul class="breadcrumbs">
+							<li class="nav-home">
+								<a href="ig_agent.php">
+									<i class="flaticon-home"></i>
+								</a>
+							</li>
+							<li class="separator">
+								<i class="flaticon-right-arrow"></i>
+							</li>
+							<li class="nav-item">
+								<a href="">Mes communications</a>
+							</li>
+							<li class="separator">
+								<i class="flaticon-right-arrow"></i>
+							</li>
+							
+						</ul>
+					</div>
+<!-- Customized Card -->
+<h4 class="page-title">Pour tous les agents </h4>
+
+					<div class="row">
+
+						<div class="col-md-4">
+							<!--<div class="card card-info card-annoucement card-round">
+								<div class="card-body text-center">
+									<div class="card-opening">Welcome Rian,</div>
+									<div class="card-desc">
+										Congrats and best wishes for success in your brand new life!
+										I knew that you would do this!
+									</div>
+									<div class="card-detail">
+										<div class="btn btn-light btn-rounded">View Detail</div>
+									</div>
+								</div>
+							</div>-->
+							
+							<div class="card card-round">
+								<div class="card-body">
+									<div class="card-title fw-mediumbold">Suggested People</div>
+									<div class="card-list">
+									<?php $req_comm=$con->query("SELECT * FROM communication WHERE destination='agent_tous' AND lecture='non lu' AND id_ets='$lib_ets' AND statut='valide' ORDER BY id DESC LIMIT 6");
+                           while ($data_comm=$req_comm->fetch_assoc()) {
+                            $users=$data_comm['users']??"";
+
+
+                            
+                           
+								?>
+										<div class="item-list">
+											<div class="avatar">
+												<img src="../assets/img/jm_denis.jpg" alt="..." class="avatar-img rounded-circle">
+											</div>
+											<div class="info-user ml-3">
+												<div class="username">Jimmy Denis</div>
+												<div class="status">Graphic Designer</div>
+											</div>
+											<button class="btn btn-icon btn-primary btn-round btn-xs">
+												<i class="fa fa-plus"></i>
+											</button>
+										</div>
+
+									<!--
+										<div class="item-list">
+											<div class="avatar">
+												<img src="../assets/img/chadengle.jpg" alt="..." class="avatar-img rounded-circle">
+											</div>
+											<div class="info-user ml-3">
+												<div class="username">Chad</div>
+												<div class="status">CEO Zeleaf</div>
+											</div>
+											<button class="btn btn-icon btn-primary btn-round btn-xs">
+												<i class="fa fa-plus"></i>
+											</button>
+										</div>
+
+										<div class="item-list">
+											<div class="avatar">
+												<img src="../assets/img/talha.jpg" alt="..." class="avatar-img rounded-circle">
+											</div>
+											<div class="info-user ml-3">
+												<div class="username">Talha</div>
+												<div class="status">Front End Designer</div>
+											</div>
+											<button class="btn btn-icon btn-primary btn-round btn-xs">
+												<i class="fa fa-plus"></i>
+											</button>
+										</div>-->
+										<?php  }?>
+									</div>
+								</div>
+							</div>
+						</div>
+						
+<?php $req_comm=$con->query("SELECT * FROM communication WHERE destination='agent_tous' AND lecture='non lu' AND id_ets='$lib_ets' AND statut='valide' ORDER BY id DESC LIMIT 6");
+                           while ($data_comm=$req_comm->fetch_assoc()) {
+                            $users=$data_comm['users']??"";
+
+
+                            
+                           
+?>
+						<div class="col-md-4">
+							<div class="card card-post card-round">
+                            <center><h3 class="card-title">
+										<b><span><?php  echo $data_comm['categorie']??"";?></span> </b><span>n° 0<?php  echo $data_comm['id']??"";?></span>
+									</h3></center>
+                                    
+                                    <div class="card-body">
+									<div class="d-flex">
+										<div class="avatar">
+                                            <?php $req_photo=$con->query("SELECT * FROM photo_agent WHERE id='$users'");
+                                                    $data_photo=$req_photo->fetch_assoc();
+                                                    ?>
+											<img src="photo_agent/<?php echo $data_photo['fichier']??"";?>" alt="..." class="avatar-img rounded-circle">
+										</div>
+
+                                        <?php $req_enf=$con->query("SELECT * FROM agent WHERE id='$users'");
+                                                    $data_enf=$req_enf->fetch_assoc();
+                                                    $nom=$data_enf['nom']??"";
+                                                    $post=$data_enf['post_nom']??"";
+                                                    $prenom=$data_enf['prenom']??"";
+                                                    ?>
+										<div class="info-post ml-2">
+											<p class="username">Par: <?php echo $nom." ".$post." ".$prenom;?></p>
+                                            <p class="username">Fonction: <?php echo $data_enf['fonction'];?></p>
+											<p class="date text-muted"><?php if ($data_comm['dat']==date("Y-m-d")) {
+									// code...
+									echo "Aujourd'hui";
+								} else{
+									echo $data_comm['dat'];
+								} ?></p>
+										</div>
+									</div>
+									<div class="separator-solid"></div>
+									<p       class="icon-tag
+"><a href="doc_comm/<?php echo $data_comm['fichier']??"";?>">Voir le fichier joint </a></p>
+									<h3 class="card-title">
+										<a href="#">
+                                        Titre: <span style="color: blue;"><?php echo $data_comm['theme']??"";?></span>
+										</a>
+									</h3>
+									<p class="card-text"> <?php echo substr($data_comm['descr'],0, 40);?>...</p>
+									<a href="ig_agt_new_com_det.php?id=<?php echo $data_comm['id'];?> " class="btn btn-primary btn-rounded btn-sm">Voir détail...</a>
+								</div>
+							</div>
+						</div>
+<?php  }?>
+<!--
+
+						<div class="col-md-4">
+							<div class="card card-profile">
+								<div class="card-header" style="background-image: url('../assets/img/blogpost.jpg')">
+									<div class="profile-picture">
+										<div class="avatar avatar-xl">
+											<img src="../assets/img/profile.jpg" alt="..." class="avatar-img rounded-circle">
+										</div>
+									</div>
+								</div>
+								<div class="card-body">
+									<div class="user-profile text-center">
+										<div class="name">Hizrian, 19</div>
+										<div class="job">Frontend Developer</div>
+										<div class="desc">A man who hates loneliness</div>
+										<div class="social-media">
+											<a class="btn btn-info btn-twitter btn-sm btn-link" href="#"> 
+												<span class="btn-label just-icon"><i class="flaticon-twitter"></i> </span>
+											</a>
+											<a class="btn btn-danger btn-sm btn-link" rel="publisher" href="#"> 
+												<span class="btn-label just-icon"><i class="flaticon-google-plus"></i> </span> 
+											</a>
+											<a class="btn btn-primary btn-sm btn-link" rel="publisher" href="#"> 
+												<span class="btn-label just-icon"><i class="flaticon-facebook"></i> </span> 
+											</a>
+											<a class="btn btn-danger btn-sm btn-link" rel="publisher" href="#"> 
+												<span class="btn-label just-icon"><i class="flaticon-dribbble"></i> </span> 
+											</a>
+										</div>
+										<div class="view-profile">
+											<a href="#" class="btn btn-secondary btn-block">View Full Profile</a>
+										</div>
+									</div>
+								</div>
+								<div class="card-footer">
+									<div class="row user-stats text-center">
+										<div class="col">
+											<div class="number">125</div>
+											<div class="title">Post</div>
+										</div>
+										<div class="col">
+											<div class="number">25K</div>
+											<div class="title">Followers</div>
+										</div>
+										<div class="col">
+											<div class="number">134</div>
+											<div class="title">Following</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>-->
+
+
+					</div>
+
+				<?php 
+                
+                $req_affect=$con->query("SELECT * FROM affect_agent WHERE id='$id_agent' ");
+                        $data_affect=$req_affect->fetch_assoc();
+                                $lib=$data_affect['lib']??"";
+                        ?>
+                    <h4 class="page-title">Service/cellule: <?php echo $lib;?>  </h4>
+
+<div class="row">
+
+<?php $req_com=$con->query("SELECT * FROM communication WHERE destination='$lib' AND lecture='non lu' AND id_ets='$lib_ets' AND statut='valide' ORDER BY id DESC LIMIT 6");
+       while ($data_comm=$req_com->fetch_assoc()) {
+        $users=$data_comm['users']??"";
+
+
+        
+       
+?>
+    <div class="col-md-4">
+        <div class="card card-post card-round">
+        <center><h3 class="card-title">
+                    <b><?php  echo $data_comm['categorie']??"";?></b><span>n° 0<?php  echo $data_comm['id']??"";?></span>
+                </h3></center>
+                
+                <div class="card-body">
+                <div class="d-flex">
+                    <div class="avatar">
+                        <?php $req_photo=$con->query("SELECT * FROM photo_agent WHERE id='$users'");
+                                $data_photo=$req_photo->fetch_assoc();
+                                ?>
+                        <img src="photo_agent/<?php echo $data_photo['fichier']??"";?>" alt="..." class="avatar-img rounded-circle">
+                    </div>
+
+                    <?php $req_enf=$con->query("SELECT * FROM agent WHERE id='$users'");
+                                $data_enf=$req_enf->fetch_assoc();
+                                $nom=$data_enf['nom']??"";
+                                $post=$data_enf['post_nom']??"";
+                                $prenom=$data_enf['prenom']??"";
+                                ?>
+                    <div class="info-post ml-2">
+                        <p class="username">Par: <?php echo $nom." ".$post." ".$prenom;?></p>
+                        <p class="username">Fonction: <?php echo $data_enf['fonction'];?></p>
+                        <p class="date text-muted"><?php if ($data_comm['dat']==date("Y-m-d")) {
+                // code...
+                echo "Aujourd'hui";
+            } else{
+                echo $data_comm['dat'];
+            } ?></p>
+                    </div>
+                </div>
+                <div class="separator-solid"></div>
+                <p       class="icon-tag
+"><a href="doc_comm/<?php echo $data_comm['fichier']??"";?>">Voir le fichier joint </a></p>
+                <h3 class="card-title">
+                    <a href="#">
+                    Titre: <span style="color: blue;"><?php echo $data_comm['theme']??"";?></span>
+                    </a>
+                </h3>
+                <p class="card-text"> <?php echo substr($data_comm['descr'],0, 40);?>...</p>
+                <a href="sd_new_com_det.php?id=<?php echo $data_comm['id'];?> " class="btn btn-primary btn-rounded btn-sm">Voir détail...</a>
+            </div>
+        </div>
+    </div>
+<?php  }?>
+
+
+</div>
+
+
+					
+					
+					
+				</div>
+			</div>
+
+			<?php require("footer.php"); ?>
+
+
+		</div>
+		
+	
+	</div>
+	<script type="text/javascript">
+		
+
+		function partager() {
+		// body...
+	window.navigator.share({
+  title: document.title,
+  text: "Hello World",
+  url: "https://developer.mozilla.org",
+}); 
+	}
+	WebFont.load({
+			google: {"families":["Lato:300,400,700,900"]},
+			custom: {"families":["Flaticon", "Font Awesome 5 Solid", "Font Awesome 5 Regular", "Font Awesome 5 Brands", "simple-line-icons"], urls: ['assets/css/fonts.min.css']},
+			active: function() {
+				sessionStorage.fonts = true;
+			}
+		});
+
+	
+	</script>
+	<!--   Core JS Files   -->
+	<script src="assets/js/core/jquery.3.2.1.min.js"></script>
+	<script src="assets/js/core/popper.min.js"></script>
+	<script src="assets/js/core/bootstrap.min.js"></script>
+
+	<!-- jQuery UI -->
+	<script src="assets/js/plugin/jquery-ui-1.12.1.custom/jquery-ui.min.js"></script>
+	<script src="assets/js/plugin/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js"></script>
+
+	<!-- jQuery Scrollbar -->
+	<script src="assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+
+
+	<!-- Chart JS -->
+	<script src="assets/js/plugin/chart.js/chart.min.js"></script>
+
+	<!-- jQuery Sparkline -->
+	<script src="assets/js/plugin/jquery.sparkline/jquery.sparkline.min.js"></script>
+
+	<!-- Chart Circle -->
+	<script src="assets/js/plugin/chart-circle/circles.min.js"></script>
+
+	<!-- Datatables -->
+	<script src="assets/js/plugin/datatables/datatables.min.js"></script>
+
+	<!-- Bootstrap Notify -->
+	<script src="assets/js/plugin/bootstrap-notify/bootstrap-notify.min.js"></script>
+
+	<!-- jQuery Vector Maps -->
+	<script src="assets/js/plugin/jqvmap/jquery.vmap.min.js"></script>
+	<script src="assets/js/plugin/jqvmap/maps/jquery.vmap.world.js"></script>
+
+	<!-- Sweet Alert -->
+	<script src="assets/js/plugin/sweetalert/sweetalert.min.js"></script>
+
+	<!-- Atlantis JS -->
+	<script src="assets/js/atlantis.min.js"></script>
+
+	<!-- Atlantis DEMO methods, don't include it in your project! 
+	<script src="assets/js/setting-demo.js"></script>
+	<script src="assets/js/demo.js"></script>
+	-->	
+</body>
+</html>

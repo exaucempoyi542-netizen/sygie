@@ -1,0 +1,33 @@
+MISE A JOUR SYGIE
+* Rapport scolaire 
+- rapport par cycle et global 
+total effectif par cycle, frais a payer, frais payé et reste à payer
+* CAISSE 
+- faire la gestion caisse requisition 
+- attribuer tache de celui qui fait des requisitions soit voir les requisitionet appure
+- role elaborer une requisition
+- possibilite d'appurer une requisition
+  les rapports
+- rapport entree
+- rapport sortie
+- rapport solde sans report et avec report
+- etat financier mensuel et annuel voir avec report cfr vente, stock et facturation
+- Rapport caisse sans report cfr rapport d activites nestor (jour, periodique, mensuel et annuel)
+
+* Rapport financier
+ca sera une tache a attribuer
+introduction  et autres difficulte rencontre
+- cfr rapport activites nestor journalier, periodique, mensuel et annuel
+  le rapport comprends : 
+- rapport frais scolaire percu periodique selon le rapport
+- statistique de frais scolaire (effectif selon cycle, total frais a payer, frais paye et reste payer et total global de toute l ecole)
+- rapport tresorerie (reproduire les rapports de la caisse)
+
+* gestion cours et cotation coté eleve
+- la possibilité de verouillé le cote bulletin avant que l'ecole 
+
+
+
+
+ID: CS 2641
+

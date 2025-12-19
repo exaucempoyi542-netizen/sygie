@@ -1,0 +1,32 @@
+<?php
+/*
+function getLib($id,$table)
+{
+	require '../base.php';
+	$req=$con->query("SELECT * FROM $table WHERE id='$id'");
+	$data=$req->fetch_assoc();
+	return $data['lib']??$id;
+}*/
+function getAffectation($source, $promotion, $ecole)
+{
+	require '../base.php';
+	$req=$con->query("SELECT * FROM programme_cours WHERE source='$source' AND promotion='$promotion' AND ecole='$ecole'");
+	$data=$req->fetch_assoc();
+	if (isset($data['id'])) {
+		// code...
+		return "Déjà affecté";
+	}else{
+return "Non affecté";
+
+	}
+}
+
+function getClasse($lib)
+{
+	
+	$first=str_replace(" ", "", $lib);
+	$maj=strtoupper($first);
+	$lettre=substr($maj, 0,1);
+	return $lettre;
+}
+ ?>

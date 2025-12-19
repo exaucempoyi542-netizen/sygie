@@ -1,0 +1,35 @@
+[30-Jan-2025 07:18:07 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function mysqli_connect() in /home/kifa5666/sygie.net/base.php:5
+Stack trace:
+#0 /home/kifa5666/sygie.net/index.php(27): require()
+#1 {main}
+  thrown in /home/kifa5666/sygie.net/base.php on line 5
+[30-Jan-2025 07:18:08 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function mysqli_connect() in /home/kifa5666/sygie.net/base.php:5
+Stack trace:
+#0 /home/kifa5666/sygie.net/index.php(27): require()
+#1 {main}
+  thrown in /home/kifa5666/sygie.net/base.php on line 5
+[30-Jan-2025 07:18:30 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function mysqli_connect() in /home/kifa5666/sygie.net/base.php:5
+Stack trace:
+#0 /home/kifa5666/sygie.net/index.php(27): require()
+#1 {main}
+  thrown in /home/kifa5666/sygie.net/base.php on line 5
+[14-Mar-2025 04:09:58 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function mysqli_connect() in /home/kifa5666/sygie.net/base.php:5
+Stack trace:
+#0 /home/kifa5666/sygie.net/index.php(27): require()
+#1 {main}
+  thrown in /home/kifa5666/sygie.net/base.php on line 5
+[14-Mar-2025 04:10:06 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function mysqli_connect() in /home/kifa5666/sygie.net/base.php:5
+Stack trace:
+#0 /home/kifa5666/sygie.net/index.php(27): require()
+#1 {main}
+  thrown in /home/kifa5666/sygie.net/base.php on line 5
+[14-Mar-2025 04:10:18 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function mysqli_connect() in /home/kifa5666/sygie.net/base.php:5
+Stack trace:
+#0 /home/kifa5666/sygie.net/index.php(27): require()
+#1 {main}
+  thrown in /home/kifa5666/sygie.net/base.php on line 5
+[14-Mar-2025 04:11:11 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function mysqli_connect() in /home/kifa5666/sygie.net/base.php:5
+Stack trace:
+#0 /home/kifa5666/sygie.net/index.php(27): require()
+#1 {main}
+  thrown in /home/kifa5666/sygie.net/base.php on line 5
